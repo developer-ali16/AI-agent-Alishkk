@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-yellow: #ffde57;
+  --color-brand-blue: #4584b6;
+  --color-brand-grey: #646464;
+  --color-ink: #14171a;
+  --color-surface: #f7f8fa;
+  --color-surface-subtle: #f1f3f5;
+  --color-hairline: #e4e6ea;
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tech-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(69, 132, 182, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(69, 132, 182, 0.09) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .tech-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(69, 132, 182, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(69, 132, 182, 0.14) 1px, transparent 1px);
+}
+
+.page-blueprint-grid {
+  background-color: #fafbfd;
+  background-image:
+    radial-gradient(rgba(69, 132, 182, 0.24) 1px, transparent 1px),
+    linear-gradient(to right, rgba(69, 132, 182, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(69, 132, 182, 0.11) 1px, transparent 1px),
+    linear-gradient(to right, rgba(100, 100, 100, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(100, 100, 100, 0.055) 1px, transparent 1px);
+  background-size:
+    160px 160px,
+    160px 160px,
+    160px 160px,
+    32px 32px,
+    32px 32px;
+  background-position: -1px -1px;
+}
+
+.dark .page-blueprint-grid {
+  background-color: #0b0f14;
+  background-image:
+    radial-gradient(rgba(69, 132, 182, 0.34) 1px, transparent 1px),
+    linear-gradient(to right, rgba(69, 132, 182, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(69, 132, 182, 0.16) 1px, transparent 1px),
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+}
+
+.tech-dot-bg {
+  background-image: radial-gradient(rgba(100, 100, 100, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .tech-dot-bg {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+}
+
+@keyframes gridDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(36px, 36px, 0);
+  }
+}
+
+.animate-grid-drift {
+  animation: gridDrift 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-grid-drift {
+    animation: none;
+  }
+}
